@@ -8,5 +8,43 @@
     <script src="scrpt.js" defer></script>
 </head>
 <body>    
+    <dialog id="add-book-popup">
+        <form>
+            <p>
+            <label for="title">
+                judul buku:
+            </label>
+            <input class="addBookForm" type="text" id="title" />
+            </p>
+            <p>
+            <label for="author">
+                penulis buku:
+            </label>
+            <input class="addBookForm" type="text" id="author" />
+            </p>
+            <p>
+            <label for="number-pages">
+                Jumlah halaman buku:
+            </label>
+            <input class="addBookForm" type="number" id="number-pages" />
+            </p>
+            <p>
+            <label for="number-of-books">
+                Nomor ISBN:
+            </label>
+            <input class="addBookForm" type="number" id="number-of-books" />
+            </p>
+            <!-- <p>
+            <label for="number-of-copy">
+                Jumlah eksemplar:
+            </label>
+            <input type="number" id="number-of-copy" />
+            </p>  -->
+            <div>
+                <input id="submit" type="submit" value="SIMPAN INFO BUKU">
+            </div>
+        </form>
+    </dialog>
+    <button id="add-book-button">TAMBAH KOLEKSI BUKU</button>
 </body>
 </html>
