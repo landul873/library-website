@@ -13,8 +13,8 @@ function renderPages(){
     let htmlContent = "";
     myLibrary.forEach((element) => {
         htmlContent += `<div> ${element.bookTitle}, ${element.bookAuthor}, ${element.numberOfPage}, ${element.numberOfBook}, ${element.readStatus}`;
-        htmlContent += `<button onclick="removeBook('${element.bookId}')">remove book</button>`;
-        htmlContent += `<button onclick="changeStatus('${element.bookId}')">change Status</button>`
+        htmlContent += `<button onclick="removeBook('${element.bookId}')">Hapus buku</button>`;
+        htmlContent += `<button onclick="changeStatus('${element.bookId}')">Ganti status dibaca</button>`
     })
 
     bookList.innerHTML = htmlContent;
