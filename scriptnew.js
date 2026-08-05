@@ -34,6 +34,7 @@ const mainProgram = {
     checkInput: function(inputArr){
         let isFilled;
         display.inputBookInfo.forEach((input, index) => {
+            console.log(input.value);
             if (input.value === ""){
                 isFilled = true;
             }
@@ -45,10 +46,18 @@ const mainProgram = {
         let book = myLibrary.find(element => element.bookId === id);
         console.log(book);
         let bookArr = [book.bookTitle, book.bookAuthor, book.numberOfPage, book.numberOfBook, book.readStatus];
-        display.renderDialog(bookArr);
+        display.renderDialog(bookArr,id);
     },
-    changeBookInfo : function(){
-
+    changeBookInfo : function(id){
+        let book = myLibrary.find(element => element.bookId === id);
+        let bookArr = [book.bookTitle, book.bookAuthor, book.numberOfPage, book.numberOfBook, book.readStatus];
+        display.viewBookDialog.close();
+        display.addBookDialog.showModal();
+        display.inputBookInfo.forEach((input,index) => {
+            console.log(input.value);
+            input.value = bookArr[index];
+        });
+        this.removeBook(id);
     },
 }
 
@@ -77,9 +86,10 @@ const display = {
         mainProgram.addBookToLibrary(inputArr[0], inputArr[1], inputArr[2], inputArr[3], readStatus);
         this.addBookDialog.close();
      },
-     renderDialog: function(Arr){
+     renderDialog: function(Arr, id){
         this.viewBookDialog.replaceChildren();
         this.viewBookDialog.showModal();
+
         const container = document.createElement("div");
         let bookDescription1 = document.createElement("p");
         let bookDescription2 = document.createElement("p");
@@ -92,7 +102,7 @@ const display = {
         backButton.innerText = "KEMBALI";
         backButton.setAttribute("onclick", `display.viewBookDialog.close()`);
         ChangeBookInfoButton.innerText = "UBAH INFO BUKU";
-        ChangeBookInfoButton.setAttribute("onclick", ``);
+        ChangeBookInfoButton.setAttribute("onclick", `mainProgram.changeBookInfo("${id}")`);
         bookDescription1.innerText = `Judul Buku: ${Arr[0]}`;
         bookDescription2.innerText = `Penulis Buku: ${Arr[1]}`;
         bookDescription3.innerText = `Jumlah halaman: ${Arr[2]}`;
@@ -135,8 +145,16 @@ const display = {
             this.bookContainer.appendChild(bookElement);
         })
      },
+     clearInput : function(){
+        this.inputBookInfo.forEach(input => {
+            console.log(input.value);
+            input.value = "";
+        });
+        this.inputReadStatus.value = 'on';
+     },
      handleClick : function(){
         this.addBookButton.addEventListener("click", function(){
+            display.clearInput();
             display.addBookDialog.showModal();
         });
         this.submitButton.addEventListener("click", function(){
